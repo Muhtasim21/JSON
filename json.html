@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>Shopping Cart</title>
+
+
+</head>
+
+<body>
+
+    <p id="status"> Ordering pizza</p>
+
+    <script>
+
+        function bakePizza() {
+
+            return new Promise(resolve => {
+                setTimeout(() => resolve("Pizza is ready"), 3000);
+
+            });
+
+        }
+
+        async function orderPizza() {
+
+            document.getElementById('status').innerText = "Baking Pizza......";
+
+            const result = await bakePizza();
+
+            document.getElementById('status').innerText = result;
+
+        }
+
+        orderPizza();
+
+    </script>
+
+
+</body>
+
+</html>
